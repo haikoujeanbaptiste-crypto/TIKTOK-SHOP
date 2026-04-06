@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Comptes TikTok Monétisés</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    margin: 0;
+}
+
+header {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.wave {
+    background: #00BFA5;
+    color: white;
+}
+
+.admin {
+    background: #fff;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 Vente de Comptes TikTok Monétisés</h1>
+</header>
+
+<div class="container" id="annonces">
+
+<!-- ANNONCE 1 -->
+<div class="card">
+<img src="https://via.placeholder.com/400x200" alt="preuve">
+<h3>Compte TikTok - 880K abonnés</h3>
+<p>✔️ Monétisé</p>
+<p><strong>Prix : 150 000 FCFA</strong></p>
+
+<button class="whatsapp" onclick="whatsapp('880K abonnés - 150 000 FCFA')">
+Acheter sur WhatsApp
+</button>
+
+<button class="wave" onclick="payer()">
+Payer avec Wave
+</button>
+</div>
+
+<!-- ANNONCE 2 -->
+<div class="card">
+<img src="https://via.placeholder.com/400x200" alt="preuve">
+<h3>Compte TikTok - 298K abonnés</h3>
+<p>✔️ Monétisé</p>
+<p><strong>Prix : 80 000 FCFA</strong></p>
+
+<button class="whatsapp" onclick="whatsapp('298K abonnés - 80 000 FCFA')">
+Acheter sur WhatsApp
+</button>
+
+<button class="wave" onclick="payer()">
+Payer avec Wave
+</button>
+</div>
+
+</div>
+
+<!-- PANEL ADMIN SIMPLE -->
+<div class="admin">
+<h2>➕ Ajouter une annonce</h2>
+
+<input type="text" id="titre" placeholder="Ex: 50K abonnés">
+<input type="text" id="prix" placeholder="Prix ex: 25 000 FCFA">
+<input type="text" id="image" placeholder="Lien image (capture écran)">
+
+<button onclick="ajouterAnnonce()">Ajouter</button>
+</div>
+
+<footer>
+<p>💳 Wave : +225 0546207410</p>
+<p>📞 WhatsApp : +225 0546207410</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/2250546207410">💬</a>
+
+<script>
+function whatsapp(produit) {
+    let message = "Bonjour, je veux acheter le compte TikTok : " + produit;
+    window.open("https://wa.me/2250546207410?text=" + encodeURIComponent(message));
+}
+
+function payer() {
+    alert("Paiement Wave au numéro : +2250546207410\nEnsuite contactez WhatsApp.");
+}
+
+function ajouterAnnonce() {
+    let titre = document.getElementById("titre").value;
+    let prix = document.getElementById("prix").value;
+    let image = document.getElementById("image").value;
+
+    let container = document.getElementById("annonces");
+
+    let nouvelle = `
+    <div class="card">
+        <img src="${image}" alt="preuve">
+        <h3>Compte TikTok - ${titre}</h3>
+        <p>✔️ Monétisé</p>
+        <p><strong>Prix : ${prix}</strong></p>
+
+        <button class="whatsapp" onclick="whatsapp('${titre} - ${prix}')">
+        Acheter sur WhatsApp
+        </button>
+
+        <button class="wave" onclick="payer()">
+        Payer avec Wave
+        </button>
+    </div>
+    `;
+
+    container.innerHTML += nouvelle;
+}
+</script>
+
+</body>
+</html>
